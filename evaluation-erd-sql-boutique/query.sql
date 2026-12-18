@@ -34,6 +34,15 @@ from clients inner join commandes on clients.ID_clients=
 commandes.ID_clients group by NOM,PRENOM
 having count(commandes.ID_clients) order by nombre_de_commandes desc;
 -- 8a. Insérer une commande de 120 MAD pour un client existant.
+INSERT INTO commandes
+VALUES
+(10,'2026/11/14',120,4),
+
+
+
 
 -- 8b. Modifier le montant de cette commande à 150 MAD.
+update commandes set commandes.montant_total=150 where commandes.ID_clients=4
+
 -- 8c. Supprimer cette même commande.
+DELETE 
