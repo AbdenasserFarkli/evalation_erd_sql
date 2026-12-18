@@ -45,4 +45,4 @@ VALUES
 update commandes set commandes.montant_total=150 where commandes.ID_clients=4
 
 -- 8c. Supprimer cette même commande.
-DELETE 
+DELETE from commandes where commandes.ID_clients=4
