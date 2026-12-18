@@ -32,7 +32,7 @@ select max(montant_total) as total from commandes
 select NOM,PRENOM , count(commandes.ID_clients) as nombre_de_commandes
 from clients inner join commandes on clients.ID_clients= 
 commandes.ID_clients group by NOM,PRENOM
-having count(commandes.ID_clients) order by nombre_de_commandes desc;
+having count(commandes.ID_clients)>=2 order by nombre_de_commandes desc;
 -- 8a. Insérer une commande de 120 MAD pour un client existant.
 INSERT INTO commandes
 VALUES
@@ -42,7 +42,7 @@ VALUES
 
 
 -- 8b. Modifier le montant de cette commande à 150 MAD.
-update commandes set commandes.montant_total=150 where commandes.ID_clients=4
+update commandes set commandes.montant_total=150 where commandes.montant_total=150
 
 -- 8c. Supprimer cette même commande.
-DELETE from commandes where commandes.ID_clients=4
+DELETE from commandes where commandes.montant_total=120
